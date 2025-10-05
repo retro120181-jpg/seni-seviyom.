@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seni Seviyorum</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      color: #880e4f;
+      text-align: center;
+      padding: 40px;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .scene {
+      display: none;
+      position: relative; /* Butonların üstünde olması için */
+      z-index: 10;        /* Çiçeklerin önünde */
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #c2185b;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 28px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #ec407a;
+      color: white;
+    }
+
+    button:hover {
+      background-color: #d81b60;
+    }
+
+    /* Çiçek animasyonu */
+    .flowers {
+      position: absolute; /* fixed -> absolute */
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;        /* sahnenin altında */
+      overflow: hidden;
+      opacity: 0.85;
+      font-size: 32px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .flowers span {
+      animation: fall 8s linear infinite;
+    }
+
+    .flowers span:nth-child(2) { animation-delay: 0.5s; }
+    .flowers span:nth-child(3) { animation-delay: 1s; }
+    .flowers span:nth-child(4) { animation-delay: 1.5s; }
+    .flowers span:nth-child(5) { animation-delay: 2s; }
+    .flowers span:nth-child(6) { animation-delay: 2.5s; }
+    .flowers span:nth-child(7) { animation-delay: 3s; }
+    .flowers span:nth-child(8) { animation-delay: 3.5s; }
+    .flowers span:nth-child(9) { animation-delay: 4s; }
+    .flowers span:nth-child(10) { animation-delay: 4.5s; }
+    .flowers span:nth-child(11) { animation-delay: 5s; }
+    .flowers span:nth-child(12) { animation-delay: 5.5s; }
+    .flowers span:nth-child(13) { animation-delay: 6s; }
+    .flowers span:nth-child(14) { animation-delay: 6.5s; }
+    .flowers span:nth-child(15) { animation-delay: 7s; }
+    .flowers span:nth-child(16) { animation-delay: 7.5s; }
+    .flowers span:nth-child(17) { animation-delay: 8s; }
+    .flowers span:nth-child(18) { animation-delay: 8.5s; }
+    .flowers span:nth-child(19) { animation-delay: 9s; }
+    .flowers span:nth-child(20) { animation-delay: 9.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- Başlangıç -->
+  <div id="start" class="scene active">
+    <h1>Seni Çok Seviyorum</h1>
+    <p>Bu küçük oyunla sana ne kadar değer verdiğimi göstermek istedim. Biliyorum, böyle anlardan önce böyle şeyler görmek istiyorsun. Ama ben de yeni yeni öğrenmeye başladığım şeylerle gönlünü almaya çalışıyorum.</p>
+    <p>Benimle bu sevgi dolu maceraya devam etmek ister misin?</p>
+    <button onclick="goTo('yes1')">Evet 💖</button>
+    <button onclick="goTo('no1')">Hayır 😔</button>
+  </div>
+
+  <!-- EVET 1 -->
+  <div id="yes1" class="scene">
+    <h1>Yaşasıııınnn! 😊</h1>
+    <p>Bunu duyduğuma çok sevindim!  
+    Peki, seni gülümsetmek için bir sürpriz hazırlasam ister misin?</p>
+    <button onclick="goTo('yes2')">Evet</button>
+    <button onclick="goTo('no2')">Hayır</button>
+  </div>
+
+  <!-- HAYIR 1 -->
+  <div id="no1" class="scene">
+    <h1>Hadi amaaa, özür dileriiimmm 😢</h1>
+    <p>Belki biraz kırgınsın... Ama bilmeni isterim ki seni kimseden fazla düşünmüyor, kimseden fazla değer vermiyorum. Sadece seni çok seviyorum 💗</p>
+    <button onclick="goTo('yes1')">Tamam, devam edelim 💕</button>
+  </div>
+
+  <!-- EVET 2 -->
+  <div id="yes2" class="scene">
+    <h1>Hazırsan Başlıyorum ✨</h1>
+    <p>Senin için hazırladığım ufak sürprizi görmek ister misin?</p>
+    <p>Devam edelim mi?</p>
+    <button onclick="goTo('yes3')">Evet 😍</button>
+    <button onclick="goTo('no3')">Hayır 😭</button>
+  </div>
+
+  <!-- HAYIR 2 -->
+  <div id="no2" class="scene">
+    <h1>Sürpriz Olmasa da Olur...</h1>
+    <p>Çünkü aslında en güzel ve en büyük sürpriz sensin. Ama senin için hazırladım, bir bakmaz mısın? 😊</p>
+    <button onclick="goTo('yes3')">Devam</button>
+  </div>
+
+  <!-- HAYIR 3 -->
+  <div id="no3" class="scene">
+    <h1>Hadiiii devam etttt</h1>
+    <p>Benim minik kuzum seni çok seviyorum son birkaç adım daha hadi devam et!</p>
+    <button onclick="goTo('yes3')">Peki</button>
+  </div>
+
+  <!-- EVET 3 -->
+  <div id="yes3" class="scene">
+    <h1>Senin Kadar Eşsiz ve Değerli Değiller Ama...</h1>
+    <p>Bu çiçekler senin için.  
+    İyi ki hayatımdasın. Seni çok seviyorum. 💖</p>
+    <div class="flowers">
+      <span>🌸</span><span>🌷</span><span>🌼</span><span>🌺</span><span>🌹</span>
+      <span>🌻</span><span>💐</span><span>🌸</span><span>🌷</span><span>🌼</span>
+      <span>🌺</span><span>🌹</span><span>🌻</span><span>💐</span><span>🌸</span>
+      <span>🌷</span><span>🌼</span><span>🌺</span><span>🌹</span><span>🌻</span>
+    </div>
+    <p>Benimle bu sevgiyi sonsuza kadar başımıza gelecek herşeye rağmen paylaşmak ister misin?</p>
+    <button onclick="goTo('happyend')">Evet</button>
+    <button onclick="goTo('no4')">Emin değilim 🤔</button>
+  </div>
+
+  <!-- HAYIR 4 -->
+  <div id="no4" class="scene">
+    <h1>Kararsız Olabilirsin...</h1>
+    <p>Ama bence devam etmelisin
+    Seni seviyorum.  
+    Ne zaman istersen buradayım. Ama istersen şimdi devam edelim.</p>
+    <button onclick="goTo('happyend')">Devam</button>
+  </div>
+
+  <!-- MUTLU SON -->
+  <div id="happyend" class="scene">
+    <h1>♥ Sonsuza Kadar Seni Sevmeye Devam Edeceğim ♥</h1>
+    <p>Bu sadece küçük bir oyundu ama içinde  
+    kocaman bir kalbin sana attığı sevgiler vardı.  
+    İyi ki hayatımdasın. Seni seviyorum. 💖</p>
+    <div class="flowers">
+      <span>🌸</span><span>🌷</span><span>🌼</span><span>🌺</span><span>🌹</span>
+      <span>🌻</span><span>💐</span><span>🌸</span><span>🌷</span><span>🌼</span>
+      <span>🌺</span><span>🌹</span><span>🌻</span><span>💐</span><span>🌸</span>
+      <span>🌷</span><span>🌼</span><span>🌺</span><span>🌹</span><span>🌻</span>
+    </div>
+    <button onclick="goTo('start')">Baştan Oyna</button>
+  </div>
+
+  <script>
+    function goTo(id) {
+      const scenes = document.querySelectorAll('.scene');
+      scenes.forEach(scene => scene.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
